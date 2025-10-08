@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Track your 312-week journey to ChatGPT-scale AI engineering excellence"
+    />
+    <meta name="theme-color" content="#667eea" />
+
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="AI Roadmap" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+
+    <title>312-Week AI Roadmap Tracker</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        opacity: 0.9;
+        margin-bottom: 5px;
+      }
+
+      .dates-info {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        font-size: 0.9em;
+      }
+
+      .overall-progress {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+      }
+
+      .progress-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .stat-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: 2em;
+        font-weight: bold;
+        display: block;
+      }
+
+      .stat-label {
+        font-size: 0.9em;
+        opacity: 0.9;
+        margin-top: 5px;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 30px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #4ade80 0%, #22c55e 100%);
+        transition: width 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 10px;
+        color: white;
+        font-weight: bold;
+        width: 0%;
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .controls {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1em;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn-secondary {
+        background: #f3f4f6;
+        color: #374151;
+      }
+
+      .btn-secondary:hover {
+        background: #e5e7eb;
+      }
+
+      .phase {
+        background: #f9fafb;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+        border-left: 5px solid #cbd5e1;
+        transition: all 0.3s ease;
+      }
+
+      .phase:hover {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transform: translateX(5px);
+      }
+
+      .phase.completed {
+        background: #ecfdf5;
+        border-left-color: #10b981;
+      }
+
+      .phase.in-progress {
+        background: #fef3c7;
+        border-left-color: #f59e0b;
+      }
+
+      .phase-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        cursor: pointer;
+        gap: 15px;
+      }
+
+      .phase-title-section {
+        flex: 1;
+      }
+
+      .phase-title {
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #1f2937;
+      }
+
+      .phase-dates {
+        font-size: 0.85em;
+        color: #6b7280;
+        margin-top: 5px;
+      }
+
+      .phase-duration {
+        font-size: 0.9em;
+        color: #6b7280;
+        margin-top: 5px;
+      }
+
+      .phase-status {
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .status-not-started {
+        background: #f3f4f6;
+        color: #6b7280;
+      }
+
+      .status-in-progress {
+        background: #fef3c7;
+        color: #d97706;
+      }
+
+      .status-completed {
+        background: #d1fae5;
+        color: #065f46;
+      }
+
+      .phase-content {
+        display: none;
+        margin-top: 20px;
+      }
+
+      .phase-content.active {
+        display: block;
+      }
+
+      .week-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .week-box {
+        aspect-ratio: 1;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        background: white;
+      }
+
+      .week-box:hover {
+        transform: scale(1.05);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .week-box.completed {
+        background: #10b981;
+        border-color: #10b981;
+        color: white;
+      }
+
+      .week-box.in-progress {
+        background: #f59e0b;
+        border-color: #f59e0b;
+        color: white;
+      }
+
+      .week-number {
+        font-weight: bold;
+        font-size: 1.1em;
+      }
+
+      .week-label {
+        font-size: 0.7em;
+        opacity: 0.8;
+      }
+
+      .project-info {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 15px;
+        border: 2px solid #e5e7eb;
+      }
+
+      .project-title {
+        font-weight: bold;
+        color: #7c3aed;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+      }
+
+      .project-details {
+        color: #4b5563;
+        line-height: 1.6;
+      }
+
+      .resources-section {
+        background: #ede9fe;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+      }
+
+      .resources-title {
+        font-weight: bold;
+        color: #5b21b6;
+        margin-bottom: 8px;
+      }
+
+      .resources-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .resource-link {
+        background: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        color: #7c3aed;
+        text-decoration: none;
+        font-size: 0.85em;
+        transition: all 0.2s ease;
+      }
+
+      .resource-link:hover {
+        background: #7c3aed;
+        color: white;
+      }
+
+      .milestone-section {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 30px;
+      }
+
+      .milestone-title {
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #92400e;
+        margin-bottom: 20px;
+      }
+
+      .milestone-list {
+        display: grid;
+        gap: 15px;
+      }
+
+      .milestone-item {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .milestone-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .milestone-checkbox {
+        width: 24px;
+        height: 24px;
+        border: 2px solid #d1d5db;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+        position: relative;
+      }
+
+      .milestone-checkbox.checked {
+        background: #10b981;
+        border-color: #10b981;
+      }
+
+      .milestone-checkbox.checked::after {
+        content: "✓";
+        position: absolute;
+        color: white;
+        font-weight: bold;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .milestone-text {
+        flex: 1;
+      }
+
+      .milestone-timeline {
+        font-size: 0.85em;
+        color: #6b7280;
+        font-weight: 600;
+      }
+
+      .filters {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 8px 16px;
+        border: 2px solid #e5e7eb;
+        background: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .filter-btn.active {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+      }
+
+      .notes-section {
+        background: #fef9c3;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+
+      .notes-title {
+        font-weight: bold;
+        color: #854d0e;
+        margin-bottom: 10px;
+      }
+
+      .notes-input {
+        width: 100%;
+        min-height: 100px;
+        padding: 10px;
+        border: 2px solid #fde047;
+        border-radius: 6px;
+        font-family: inherit;
+        resize: vertical;
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 1.8em;
+        }
+
+        .week-grid {
+          grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+        }
+
+        .controls {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .phase-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🚀 312-Week AI Engineer Roadmap Tracker</h1>
+        <p>Your complete journey to ChatGPT-scale engineering excellence</p>
+        <div class="dates-info">
+          📅 Start: <strong>October 5, 2025</strong> | 🎯 Target Completion:
+          <strong>September 27, 2031</strong>
+        </div>
+
+        <div class="overall-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="overallProgress">0%</div>
+          </div>
+          <div class="progress-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="weeksCompleted">0/312</span>
+              <span class="stat-label">Weeks Completed</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="currentPhase">Phase 1</span>
+              <span class="stat-label">Current Phase</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="daysStreak">0</span>
+              <span class="stat-label">Day Streak</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="hoursLogged">0</span>
+              <span class="stat-label">Hours Logged</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="controls">
+          <button class="btn btn-primary" onclick="exportProgress()">
+            📥 Export Progress
+          </button>
+          <button class="btn btn-secondary" onclick="importProgress()">
+            📤 Import Progress
+          </button>
+          <button class="btn btn-secondary" onclick="logHours()">
+            ⏱️ Log Study Hours
+          </button>
+          <button class="btn btn-secondary" onclick="resetProgress()">
+            🔄 Reset All
+          </button>
+          <button class="btn btn-secondary" onclick="toggleAllPhases()">
+            👁️ Expand All
+          </button>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterPhases('all')">
+            All Phases
+          </button>
+          <button class="filter-btn" onclick="filterPhases('not-started')">
+            Not Started
+          </button>
+          <button class="filter-btn" onclick="filterPhases('in-progress')">
+            In Progress
+          </button>
+          <button class="filter-btn" onclick="filterPhases('completed')">
+            Completed
+          </button>
+        </div>
+
+        <div id="phasesContainer"></div>
+
+        <div class="milestone-section">
+          <div class="milestone-title">🎯 Major Milestones</div>
+          <div class="milestone-list" id="milestonesList"></div>
+        </div>
+
+        <div class="milestone-section">
+          <div class="milestone-title">📊 Phase Completion Chart</div>
+          <canvas
+            id="phaseChart"
+            style="width: 100%; max-height: 300px"
+          ></canvas>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const START_DATE = new Date("2025-10-05");
+
+      const phases = [
+        {
+          id: 1,
+          title: "Phase 1: Accelerated Foundations & Early AI Exposure",
+          duration: "Weeks 1-12",
+          dateRange: "Oct 5, 2025 - Dec 28, 2025",
+          weeks: 12,
+          color: "#93c5fd",
+          topics: ["Python Fundamentals", "Git & GitHub", "SQL & Databases"],
+          project:
+            "AI-Powered Data Analyzer + GitHub Portfolio + Data Pipeline Foundation",
+          resources: [
+            { name: "Python Docs", url: "https://docs.python.org/3/" },
+            { name: "Real Python", url: "https://realpython.com/" },
+            {
+              name: "Git Handbook",
+              url: "https://guides.github.com/introduction/git-handbook/",
+            },
+          ],
+        },
+        {
+          id: 2,
+          title: "Phase 2: Data Science & Early Neural Networks",
+          duration: "Weeks 13-32",
+          dateRange: "Dec 29, 2025 - May 17, 2026",
+          weeks: 20,
+          color: "#86efac",
+          topics: [
+            "Pandas & NumPy",
+            "Feature Engineering",
+            "Neural Networks",
+            "APIs & Cloud",
+          ],
+          project:
+            "Interactive ML Dashboard + Predictive Web App + Neural Network from Scratch",
+          resources: [
+            {
+              name: "Pandas Tutorial",
+              url: "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+            },
+            { name: "Kaggle Learn", url: "https://www.kaggle.com/learn" },
+            {
+              name: "PyTorch Blitz",
+              url: "https://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html",
+            },
+          ],
+        },
+        {
+          id: 3,
+          title: "Phase 3: Transformers & LLM Fundamentals",
+          duration: "Weeks 33-56",
+          dateRange: "May 18, 2026 - Oct 25, 2026",
+          weeks: 24,
+          color: "#fdba74",
+          topics: [
+            "Attention Mechanisms",
+            "Hugging Face",
+            "Vector Databases & RAG",
+          ],
+          project:
+            "Transformer Implementation + Custom AI Assistant + Production RAG System",
+          resources: [
+            {
+              name: "Illustrated Transformer",
+              url: "https://jalammar.github.io/illustrated-transformer/",
+            },
+            {
+              name: "HF NLP Course",
+              url: "https://huggingface.co/learn/nlp-course/",
+            },
+            {
+              name: "LangChain",
+              url: "https://python.langchain.com/docs/get_started/introduction",
+            },
+          ],
+        },
+        {
+          id: 4,
+          title: "Phase 4: Advanced Deep Learning & MLOps",
+          duration: "Weeks 57-88",
+          dateRange: "Oct 26, 2026 - May 30, 2027",
+          weeks: 32,
+          color: "#c4b5fd",
+          topics: ["CNNs & Vision", "Advanced NLP & PEFT", "MLOps Pipeline"],
+          project:
+            "Multimodal AI Application + Fine-Tuning Pipeline + MLOps System",
+          resources: [
+            { name: "Fast.ai", url: "https://course.fast.ai/" },
+            { name: "PEFT Docs", url: "https://huggingface.co/docs/peft/" },
+            {
+              name: "MLflow",
+              url: "https://mlflow.org/docs/latest/index.html",
+            },
+          ],
+        },
+        {
+          id: 5,
+          title: "Phase 5: LLM Engineering & Scaling",
+          duration: "Weeks 89-156",
+          dateRange: "May 31, 2027 - Sep 17, 2028",
+          weeks: 68,
+          color: "#fca5a5",
+          topics: ["RLHF & Alignment", "Distributed Training", "System Design"],
+          project: "Aligned Chatbot + Training Pipeline + Production LLM API",
+          resources: [
+            { name: "RLHF Paper", url: "https://arxiv.org/abs/2203.02155" },
+            {
+              name: "DeepSpeed",
+              url: "https://www.deepspeed.ai/getting-started/",
+            },
+            {
+              name: "System Design",
+              url: "https://github.com/donnemartin/system-design-primer",
+            },
+          ],
+        },
+        {
+          id: 6,
+          title: "Phase 6: Frontier AI Research & Innovation",
+          duration: "Weeks 157-276",
+          dateRange: "Sep 18, 2028 - Dec 15, 2030",
+          weeks: 120,
+          color: "#fcd34d",
+          topics: ["Scaling Laws", "Multimodal Models", "Research Publication"],
+          project: "Research Projects + Mini GPT-Code + ChatGPT-Scale Project",
+          resources: [
+            { name: "Papers with Code", url: "https://paperswithcode.com/" },
+            { name: "ArXiv AI", url: "https://arxiv.org/list/cs.AI/recent" },
+            { name: "Distill", url: "https://distill.pub/" },
+          ],
+        },
+        {
+          id: 7,
+          title: "Phase 7: Specialization & Industry Leadership",
+          duration: "Weeks 277-312",
+          dateRange: "Dec 16, 2030 - Sep 27, 2031",
+          weeks: 36,
+          color: "#fb923c",
+          topics: ["Deep Specialization", "Research Papers", "Career Launch"],
+          project: "Specialization Project + Research + Technical Portfolio",
+          resources: [
+            { name: "EleutherAI", url: "https://www.eleuther.ai/" },
+            { name: "HF Hub", url: "https://huggingface.co/" },
+            {
+              name: "Paper Writing",
+              url: "https://cs.stanford.edu/people/widom/paper-writing.html",
+            },
+          ],
+        },
+      ];
+
+      const milestones = [
+        {
+          id: 1,
+          text: "Deploy first ML web application",
+          timeline: "Week 26",
+          week: 26,
+        },
+        {
+          id: 2,
+          text: "Fine-tune your first LLM",
+          timeline: "Week 52",
+          week: 52,
+        },
+        {
+          id: 3,
+          text: "Contribute to open-source AI project",
+          timeline: "Week 78",
+          week: 78,
+        },
+        {
+          id: 4,
+          text: "Train a 500M parameter model",
+          timeline: "Week 104",
+          week: 104,
+        },
+        {
+          id: 5,
+          text: "Implement novel architecture variation",
+          timeline: "Week 156",
+          week: 156,
+        },
+        {
+          id: 6,
+          text: "Train 1B+ parameter model",
+          timeline: "Week 208",
+          week: 208,
+        },
+        {
+          id: 7,
+          text: "Publish research / major contribution",
+          timeline: "Week 260",
+          week: 260,
+        },
+        {
+          id: 8,
+          text: "Build ChatGPT-scale system",
+          timeline: "Week 312",
+          week: 312,
+        },
+      ];
+
+      let progress = {
+        weeks: {},
+        milestones: {},
+        notes: {},
+        streak: 0,
+        hours: 0,
+        lastUpdate: null,
+      };
+
+      function initializeProgress() {
+        const saved = localStorage.getItem("aiRoadmapProgress312");
+        if (saved) {
+          try {
+            progress = JSON.parse(saved);
+          } catch (e) {
+            console.error("Error loading progress", e);
+          }
+        }
+        renderPhases();
+        renderMilestones();
+        updateStats();
+      }
+
+      function saveProgress() {
+        progress.lastUpdate = new Date().toISOString();
+        localStorage.setItem("aiRoadmapProgress312", JSON.stringify(progress));
+        updateStats();
+      }
+
+      function renderPhases() {
+        const container = document.getElementById("phasesContainer");
+        if (!container) return;
+
+        container.innerHTML = "";
+        let weekCounter = 1;
+
+        phases.forEach((phase) => {
+          // Calculate phase status
+          let completedInPhase = 0;
+          for (let w = weekCounter; w < weekCounter + phase.weeks; w++) {
+            if (progress.weeks[w] === "completed") completedInPhase++;
+          }
+
+          let phaseStatus = "not-started";
+          if (completedInPhase > 0 && completedInPhase < phase.weeks)
+            phaseStatus = "in-progress";
+          if (completedInPhase === phase.weeks) phaseStatus = "completed";
+
+          // Create phase element
+          const phaseDiv = document.createElement("div");
+          phaseDiv.className = `phase ${phaseStatus}`;
+          phaseDiv.style.borderLeftColor = phase.color;
+
+          const headerHTML = `
+          <div class="phase-title-section">
+            <div class="phase-title">${phase.title}</div>
+            <div class="phase-duration">${
+              phase.duration
+            } • ${completedInPhase}/${phase.weeks} weeks completed</div>
+            <div class="phase-dates">📅 ${phase.dateRange}</div>
+          </div>
+          <div class="phase-status status-${phaseStatus}">${phaseStatus
+            .replace("-", " ")
+            .toUpperCase()}</div>
+        `;
+
+          const header = document.createElement("div");
+          header.className = "phase-header";
+          header.innerHTML = headerHTML;
+
+          const content = document.createElement("div");
+          content.className = "phase-content";
+
+          // Create week grid
+          const weekGrid = document.createElement("div");
+          weekGrid.className = "week-grid";
+
+          for (let i = 0; i < phase.weeks; i++) {
+            const currentWeek = weekCounter + i;
+            const weekBox = document.createElement("div");
+            weekBox.className = "week-box";
+
+            if (progress.weeks[currentWeek] === "completed") {
+              weekBox.classList.add("completed");
+            }
+
+            weekBox.innerHTML = `
+            <span class="week-number">${currentWeek}</span>
+            <span class="week-label">W${currentWeek}</span>
+          `;
+
+            weekBox.onclick = function () {
+              toggleWeek(currentWeek);
+            };
+
+            weekGrid.appendChild(weekBox);
+          }
+
+          // Project info
+          const projectInfo = document.createElement("div");
+          projectInfo.className = "project-info";
+          projectInfo.innerHTML = `
+          <div class="project-title">📌 Project: ${phase.project}</div>
+          <div class="project-details"><strong>Topics:</strong> ${phase.topics.join(
+            ", "
+          )}</div>
+        `;
+
+          // Resources
+          if (phase.resources && phase.resources.length > 0) {
+            const resourcesHTML = `
+            <div class="resources-section">
+              <div class="resources-title">📚 Key Resources:</div>
+              <div class="resources-links">
+                ${phase.resources
+                  .map(
+                    (r) =>
+                      `<a href="${r.url}" target="_blank" rel="noopener" class="resource-link">${r.name}</a>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+            projectInfo.innerHTML += resourcesHTML;
+          }
+
+          // Notes
+          const notesDiv = document.createElement("div");
+          notesDiv.className = "notes-section";
+          notesDiv.innerHTML = `
+          <div class="notes-title">📝 Phase Notes:</div>
+          <textarea class="notes-input" placeholder="Add your notes, insights, or goals..." data-phase="${
+            phase.id
+          }">${progress.notes[phase.id] || ""}</textarea>
+        `;
+
+          const textarea = notesDiv.querySelector("textarea");
+          textarea.onchange = function () {
+            progress.notes[phase.id] = this.value;
+            saveProgress();
+          };
+
+          content.appendChild(weekGrid);
+          content.appendChild(projectInfo);
+          content.appendChild(notesDiv);
+
+          header.onclick = function () {
+            content.classList.toggle("active");
+          };
+
+          phaseDiv.appendChild(header);
+          phaseDiv.appendChild(content);
+          container.appendChild(phaseDiv);
+
+          weekCounter += phase.weeks;
+        });
+      }
+
+      function toggleWeek(weekNum) {
+        if (progress.weeks[weekNum] === "completed") {
+          delete progress.weeks[weekNum];
+        } else {
+          progress.weeks[weekNum] = "completed";
+        }
+        saveProgress();
+        renderPhases();
+      }
+
+      function renderMilestones() {
+        const container = document.getElementById("milestonesList");
+        if (!container) return;
+
+        container.innerHTML = "";
+
+        milestones.forEach((m) => {
+          const item = document.createElement("div");
+          item.className = "milestone-item";
+          const checked = progress.milestones[m.id] ? "checked" : "";
+
+          item.innerHTML = `
+          <div class="milestone-checkbox ${checked}" data-milestone="${m.id}"></div>
+          <div class="milestone-text">${m.text}</div>
+          <div class="milestone-timeline">${m.timeline}</div>
+        `;
+
+          const checkbox = item.querySelector(".milestone-checkbox");
+          checkbox.onclick = function () {
+            toggleMilestone(m.id);
+          };
+
+          container.appendChild(item);
+        });
+      }
+
+      function toggleMilestone(id) {
+        if (progress.milestones[id]) {
+          delete progress.milestones[id];
+        } else {
+          progress.milestones[id] = true;
+        }
+        saveProgress();
+        renderMilestones();
+      }
+
+      function updateStats() {
+        const totalWeeks = 312;
+        const completedWeeks = Object.keys(progress.weeks).filter(
+          (k) => progress.weeks[k] === "completed"
+        ).length;
+        const percentage = Math.round((completedWeeks / totalWeeks) * 100);
+
+        const progressFill = document.getElementById("overallProgress");
+        progressFill.style.width = percentage + "%";
+        progressFill.textContent = percentage + "%";
+
+        document.getElementById("weeksCompleted").textContent =
+          completedWeeks + "/" + totalWeeks;
+        document.getElementById("hoursLogged").textContent = Math.round(
+          progress.hours || 0
+        );
+        document.getElementById("daysStreak").textContent =
+          progress.streak || 0;
+
+        // Determine current phase
+        let currentPhase = "Phase 1";
+        let weekCount = 0;
+        for (const phase of phases) {
+          let phaseCompleted = 0;
+          for (let w = weekCount + 1; w <= weekCount + phase.weeks; w++) {
+            if (progress.weeks[w] === "completed") phaseCompleted++;
+          }
+          if (phaseCompleted < phase.weeks) {
+            currentPhase = `Phase ${phase.id}`;
+            break;
+          }
+          weekCount += phase.weeks;
+        }
+
+        if (completedWeeks === totalWeeks) currentPhase = "Completed! 🎉";
+        document.getElementById("currentPhase").textContent = currentPhase;
+
+        renderPhaseChart();
+      }
+
+      function renderPhaseChart() {
+        const ctx = document.getElementById("phaseChart");
+        if (!ctx) return;
+
+        const chartCtx = ctx.getContext("2d");
+        let weekCounter = 1;
+
+        const completedCounts = phases.map((phase) => {
+          let count = 0;
+          for (let w = weekCounter; w < weekCounter + phase.weeks; w++) {
+            if (progress.weeks[w] === "completed") count++;
+          }
+          weekCounter += phase.weeks;
+          return count;
+        });
+
+        if (window.phaseChartInstance) {
+          window.phaseChartInstance.data.datasets[0].data = completedCounts;
+          window.phaseChartInstance.update();
+          return;
+        }
+
+        window.phaseChartInstance = new Chart(chartCtx, {
+          type: "bar",
+          data: {
+            labels: phases.map((p) => `Phase ${p.id}`),
+            datasets: [
+              {
+                label: "Completed Weeks",
+                data: completedCounts,
+                backgroundColor: phases.map((p) => p.color),
+                borderColor: phases.map((p) => p.color),
+                borderWidth: 2,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                mode: "index",
+                intersect: false,
+                callbacks: {
+                  label: function (context) {
+                    const phase = phases[context.dataIndex];
+                    return `${context.parsed.y} of ${phase.weeks} weeks completed`;
+                  },
+                },
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                title: {
+                  display: true,
+                  text: "Weeks Completed",
+                },
+              },
+              x: {
+                title: {
+                  display: true,
+                  text: "Phase",
+                },
+              },
+            },
+          },
+        });
+      }
+
+      function exportProgress() {
+        const dataStr = JSON.stringify(progress, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        const date = new Date().toISOString().slice(0, 10);
+        a.download = `AI_Roadmap_Progress_${date}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function importProgress() {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = ".json";
+        input.onchange = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = (evt) => {
+            try {
+              progress = JSON.parse(evt.target.result);
+              saveProgress();
+              renderPhases();
+              renderMilestones();
+              alert("Progress imported successfully!");
+            } catch (error) {
+              alert(
+                "Error importing file. Please ensure it's a valid JSON file."
+              );
+            }
+          };
+          reader.readAsText(file);
+        };
+        input.click();
+      }
+
+      function logHours() {
+        const hours = prompt("How many hours did you study today?", "2");
+        if (hours && !isNaN(hours) && parseFloat(hours) > 0) {
+          progress.hours = (progress.hours || 0) + parseFloat(hours);
+          saveProgress();
+          alert(
+            `Logged ${hours} hours! Total: ${Math.round(progress.hours)} hours`
+          );
+        }
+      }
+
+      function resetProgress() {
+        if (
+          confirm(
+            "Are you sure you want to reset all progress? This cannot be undone."
+          )
+        ) {
+          progress = {
+            weeks: {},
+            milestones: {},
+            notes: {},
+            streak: 0,
+            hours: 0,
+            lastUpdate: null,
+          };
+          saveProgress();
+          renderPhases();
+          renderMilestones();
+          alert("Progress reset successfully!");
+        }
+      }
+
+      function toggleAllPhases() {
+        const allContents = document.querySelectorAll(".phase-content");
+        const anyActive = Array.from(allContents).some((c) =>
+          c.classList.contains("active")
+        );
+
+        allContents.forEach((c) => {
+          if (anyActive) {
+            c.classList.remove("active");
+          } else {
+            c.classList.add("active");
+          }
+        });
+      }
+
+      function filterPhases(status) {
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+
+        document.querySelectorAll(".phase").forEach((phase) => {
+          if (status === "all") {
+            phase.style.display = "block";
+          } else if (phase.classList.contains(status)) {
+            phase.style.display = "block";
+          } else {
+            phase.style.display = "none";
+          }
+        });
+      }
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        initializeProgress();
+        registerServiceWorker();
+      });
+
+      // Also try to initialize immediately
+      initializeProgress();
+
+      // Service Worker Registration
+      function registerServiceWorker() {
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker
+            .register("./service-worker.js")
+            .then((registration) => {
+              console.log(
+                "Service Worker registered successfully:",
+                registration.scope
+              );
+
+              // Check for updates periodically
+              setInterval(() => {
+                registration.update();
+              }, 60000); // Check every minute
+            })
+            .catch((error) => {
+              console.log("Service Worker registration failed:", error);
+            });
+        }
+      }
+
+      // Install prompt for PWA
+      let deferredPrompt;
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        // Prevent the mini-infobar from appearing on mobile
+        e.preventDefault();
+        // Stash the event so it can be triggered later
+        deferredPrompt = e;
+        // Show install button if you want to add one
+        showInstallPromotion();
+      });
+
+      function showInstallPromotion() {
+        // You can create an install button here
+        const installBtn = document.createElement("button");
+        installBtn.className = "btn btn-primary";
+        installBtn.textContent = "📲 Install App";
+        installBtn.style.position = "fixed";
+        installBtn.style.bottom = "20px";
+        installBtn.style.right = "20px";
+        installBtn.style.zIndex = "1000";
+
+        installBtn.onclick = async () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log(`User response to the install prompt: ${outcome}`);
+            deferredPrompt = null;
+            installBtn.remove();
+          }
+        };
+
+        document.body.appendChild(installBtn);
+
+        // Auto-hide after 10 seconds
+        setTimeout(() => {
+          installBtn.style.opacity = "0.7";
+        }, 10000);
+      }
+
+      window.addEventListener("appinstalled", () => {
+        console.log("PWA was installed");
+        deferredPrompt = null;
+      });
+    </script>
+  </body>
+</html>
